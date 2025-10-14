@@ -1,0 +1,509 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Legacy variables for backward compatibility */
+  --background: #ffffff;
+  --foreground: #171717;
+  
+  /* Light mode color tokens (Figma Foundation 기반) */
+  /* Background Colors */
+  --color-background-primary: #fafafa;
+  --color-background-secondary: #f5f5f5;
+  --color-background-tertiary: #e5e5e5;
+  --color-background-inverse: #171717;
+  --color-background-brand: #f0f7ff;    /* Figma Title 배경색 */
+  --color-background-surface: #ffffff;   /* Figma 기본 배경색 */
+  
+  /* Text Colors */
+  --color-text-primary: #171717;        /* Figma 기본 텍스트 */
+  --color-text-secondary: #777777;      /* Figma Component 텍스트 */
+  --color-text-tertiary: #737373;
+  --color-text-inverse: #fafafa;
+  --color-text-disabled: #a3a3a3;
+  --color-text-on-brand: #171717;       /* 브랜드 배경 위 텍스트 */
+  --color-text-on-accent: #ffffff;      /* 액센트 배경 위 텍스트 */
+  
+  /* Border Colors */
+  --color-border-primary: #d4d4d4;
+  --color-border-secondary: #e5e5e5;
+  --color-border-focus: #0284c7;
+  --color-border-error: #dc2626;
+  --color-border-brand: #bae6fd;
+  
+  /* Interactive Colors */
+  --color-interactive-primary: #0284c7;
+  --color-interactive-primary-hover: #0369a1;
+  --color-interactive-primary-active: #075985;
+  --color-interactive-secondary: #475569;
+  --color-interactive-secondary-hover: #334155;
+  --color-interactive-secondary-active: #1e293b;
+  --color-interactive-mobile: #12b75f;      /* Figma Mobile 칩 색상 */
+  --color-interactive-mobile-hover: #16a34a;
+  --color-interactive-web: #ffb300;         /* Figma Web 칩 색상 */
+  --color-interactive-web-hover: #ea580c;
+  
+  /* Status Colors */
+  --color-status-success: #16a34a;
+  --color-status-warning: #d97706;
+  --color-status-error: #dc2626;
+  --color-status-info: #2563eb;
+  
+  /* Brand Colors (Figma Foundation 기반) */
+  --color-brand-primary: #f0f7ff;       /* Figma Title 배경 */
+  --color-brand-secondary: #ffffff;      /* Figma 기본 배경 */
+  --color-brand-accent: #12b75f;        /* Figma Mobile 칩 */
+  --color-brand-highlight: #ffb300;     /* Figma Web 칩 */
+  
+  /* Typography tokens - Font Families (Figma Foundation 기반) */
+  --font-family-korean-primary: "SUIT Variable", SUIT, Pretendard, system-ui, -apple-system, sans-serif;
+  --font-family-korean-secondary: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  --font-family-korean-mono: "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  --font-family-english-primary: Inter, system-ui, -apple-system, sans-serif;
+  --font-family-english-secondary: Roboto, system-ui, -apple-system, sans-serif;
+  --font-family-english-mono: "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  --font-family-system-primary: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-system-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  
+  /* Typography tokens - Font Sizes (Mobile) - Figma Foundation 기반 */
+  --font-size-mobile-xs: 0.75rem;
+  --font-size-mobile-sm: 0.875rem;
+  --font-size-mobile-base: 1rem;
+  --font-size-mobile-lg: 1.125rem;
+  --font-size-mobile-xl: 1.25rem;
+  --font-size-mobile-2xl: 1.5rem;
+  --font-size-mobile-3xl: 1.875rem;
+  --font-size-mobile-4xl: 2.25rem;
+  --font-size-mobile-5xl: 2.5rem;
+  --font-size-mobile-6xl: 3rem;
+  --font-size-mobile-7xl: 3.75rem;
+  --font-size-mobile-8xl: 4.5rem;
+  --font-size-mobile-9xl: 6rem;
+  
+  /* Typography tokens - Font Sizes (Desktop) - Figma 실제 크기 반영 */
+  --font-size-desktop-xs: 0.75rem;
+  --font-size-desktop-sm: 0.875rem;
+  --font-size-desktop-base: 1rem;
+  --font-size-desktop-lg: 1.125rem;
+  --font-size-desktop-xl: 1.25rem;
+  --font-size-desktop-2xl: 1.5rem;
+  --font-size-desktop-3xl: 1.875rem;
+  --font-size-desktop-4xl: 2rem;
+  --font-size-desktop-5xl: 2.5rem;
+  --font-size-desktop-6xl: 3rem;
+  --font-size-desktop-7xl: 4rem;
+  --font-size-desktop-8xl: 4.5rem;
+  --font-size-desktop-9xl: 6rem;
+  --font-size-desktop-10xl: 8rem;
+  
+  /* Typography tokens - Line Heights */
+  --line-height-none: 1;
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 2;
+  
+  /* Typography tokens - Font Weights */
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+  
+  /* Typography tokens - Letter Spacings */
+  --letter-spacing-tighter: -0.05em;
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0em;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.1em;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Legacy variables for backward compatibility */
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    
+    /* Dark mode color tokens (Figma Foundation 기반) */
+    /* Background Colors */
+    --color-background-primary: #020617;
+    --color-background-secondary: #0f172a;
+    --color-background-tertiary: #1e293b;
+    --color-background-inverse: #fafafa;
+    --color-background-brand: #0f172a;        /* 다크 모드 브랜드 배경 */
+    --color-background-surface: #020617;      /* 다크 모드 기본 배경 */
+    
+    /* Text Colors */
+    --color-text-primary: #fafafa;
+    --color-text-secondary: #cbd5e1;
+    --color-text-tertiary: #737373;
+    --color-text-inverse: #171717;
+    --color-text-disabled: #525252;
+    --color-text-on-brand: #fafafa;          /* 다크 모드 브랜드 배경 위 텍스트 */
+    --color-text-on-accent: #ffffff;         /* 다크 모드 액센트 배경 위 텍스트 */
+    
+    /* Border Colors */
+    --color-border-primary: #334155;
+    --color-border-secondary: #1e293b;
+    --color-border-focus: #38bdf8;
+    --color-border-error: #f87171;
+    --color-border-brand: #0284c7;
+    
+    /* Interactive Colors */
+    --color-interactive-primary: #0ea5e9;
+    --color-interactive-primary-hover: #38bdf8;
+    --color-interactive-primary-active: #7dd3fc;
+    --color-interactive-secondary: #94a3b8;
+    --color-interactive-secondary-hover: #cbd5e1;
+    --color-interactive-secondary-active: #e2e8f0;
+    --color-interactive-mobile: #4ade80;      /* 다크 모드 Mobile 칩 */
+    --color-interactive-mobile-hover: #86efac;
+    --color-interactive-web: #fb923c;         /* 다크 모드 Web 칩 */
+    --color-interactive-web-hover: #fdba74;
+    
+    /* Status Colors */
+    --color-status-success: #4ade80;
+    --color-status-warning: #fbbf24;
+    --color-status-error: #f87171;
+    --color-status-info: #60a5fa;
+    
+    /* Brand Colors (다크 모드) */
+    --color-brand-primary: #0f172a;          /* 다크 모드 브랜드 primary */
+    --color-brand-secondary: #020617;        /* 다크 모드 브랜드 secondary */
+    --color-brand-accent: #4ade80;           /* 다크 모드 브랜드 accent */
+    --color-brand-highlight: #fb923c;        /* 다크 모드 브랜드 highlight */
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-family-korean-primary);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Typography utility classes */
+  
+  /* Heading styles */
+  .typography-heading-h1 {
+    font-size: var(--font-size-mobile-4xl);
+    line-height: var(--line-height-tight);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  
+  .typography-heading-h2 {
+    font-size: var(--font-size-mobile-3xl);
+    line-height: var(--line-height-tight);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  
+  .typography-heading-h3 {
+    font-size: var(--font-size-mobile-2xl);
+    line-height: var(--line-height-snug);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+  
+  .typography-heading-h4 {
+    font-size: var(--font-size-mobile-xl);
+    line-height: var(--line-height-snug);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+  
+  .typography-heading-h5 {
+    font-size: var(--font-size-mobile-lg);
+    line-height: var(--line-height-normal);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+  
+  .typography-heading-h6 {
+    font-size: var(--font-size-mobile-base);
+    line-height: var(--line-height-normal);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+  
+  /* Body styles */
+  .typography-body-large {
+    font-size: var(--font-size-mobile-lg);
+    line-height: var(--line-height-relaxed);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+  
+  .typography-body-medium {
+    font-size: var(--font-size-mobile-base);
+    line-height: var(--line-height-normal);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+  
+  .typography-body-small {
+    font-size: var(--font-size-mobile-sm);
+    line-height: var(--line-height-normal);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+  
+  /* Caption styles */
+  .typography-caption-large {
+    font-size: var(--font-size-mobile-sm);
+    line-height: var(--line-height-snug);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wide);
+  }
+  
+  .typography-caption-small {
+    font-size: var(--font-size-mobile-xs);
+    line-height: var(--line-height-snug);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wide);
+  }
+  
+  /* Button styles */
+  .typography-button-large {
+    font-size: var(--font-size-mobile-base);
+    line-height: var(--line-height-none);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+  
+  .typography-button-medium {
+    font-size: var(--font-size-mobile-sm);
+    line-height: var(--line-height-none);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+  
+  .typography-button-small {
+    font-size: var(--font-size-mobile-xs);
+    line-height: var(--line-height-none);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+  
+  /* Code styles */
+  .typography-code-inline {
+    font-family: var(--font-family-system-mono);
+    font-size: var(--font-size-mobile-sm);
+    line-height: var(--line-height-normal);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+  
+  .typography-code-block {
+    font-family: var(--font-family-system-mono);
+    font-size: var(--font-size-mobile-sm);
+    line-height: var(--line-height-relaxed);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+  
+  /* Font family utilities */
+  .font-korean-primary { font-family: var(--font-family-korean-primary); }
+  .font-korean-secondary { font-family: var(--font-family-korean-secondary); }
+  .font-korean-mono { font-family: var(--font-family-korean-mono); }
+  .font-english-primary { font-family: var(--font-family-english-primary); }
+  .font-english-secondary { font-family: var(--font-family-english-secondary); }
+  .font-english-mono { font-family: var(--font-family-english-mono); }
+  .font-system-primary { font-family: var(--font-family-system-primary); }
+  .font-system-mono { font-family: var(--font-family-system-mono); }
+  
+  /* Color utilities (Figma Foundation 기반) */
+  
+  /* Background color utilities */
+  .bg-brand-primary { background-color: var(--color-brand-primary); }
+  .bg-brand-secondary { background-color: var(--color-brand-secondary); }
+  .bg-brand-accent { background-color: var(--color-brand-accent); }
+  .bg-brand-highlight { background-color: var(--color-brand-highlight); }
+  .bg-surface { background-color: var(--color-background-surface); }
+  .bg-brand { background-color: var(--color-background-brand); }
+  
+  /* Text color utilities */
+  .text-brand-primary { color: var(--color-text-primary); }
+  .text-brand-secondary { color: var(--color-text-secondary); }
+  .text-brand-tertiary { color: var(--color-text-tertiary); }
+  .text-on-brand { color: var(--color-text-on-brand); }
+  .text-on-accent { color: var(--color-text-on-accent); }
+  
+  /* Interactive color utilities */
+  .bg-mobile { background-color: var(--color-interactive-mobile); }
+  .bg-mobile-hover:hover { background-color: var(--color-interactive-mobile-hover); }
+  .bg-web { background-color: var(--color-interactive-web); }
+  .bg-web-hover:hover { background-color: var(--color-interactive-web-hover); }
+  
+  /* Border color utilities */
+  .border-brand { border-color: var(--color-border-brand); }
+  .border-focus { border-color: var(--color-border-focus); }
+  
+  /* Figma Foundation 스타일 - 실제 피그마 값 반영 */
+  
+  /* Foundation 텍스트 스타일 (32px, ExtraBold) */
+  .typography-foundation {
+    font-family: var(--font-family-korean-primary);
+    font-size: var(--font-size-mobile-2xl);
+    font-weight: var(--font-weight-extrabold);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-tight);
+  }
+  
+  /* Typography(KR) 메인 타이틀 스타일 (96px, ExtraBold) */
+  .typography-main-title {
+    font-family: var(--font-family-korean-primary);
+    font-size: var(--font-size-mobile-8xl);
+    font-weight: var(--font-weight-extrabold);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-tight);
+  }
+  
+  /* 기준:full 서브 타이틀 스타일 (96px, SemiBold) */
+  .typography-sub-title {
+    font-family: var(--font-family-korean-primary);
+    font-size: var(--font-size-mobile-8xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-tight);
+  }
+
+  /* Figma 스타일 칩 컴포넌트 (40px, ExtraBold) */
+  .chip-mobile {
+    font-family: var(--font-family-korean-primary);
+    background-color: var(--color-interactive-mobile);
+    color: var(--color-text-on-accent);
+    border-radius: 100px;
+    padding: 12px 24px;
+    font-weight: var(--font-weight-extrabold);
+    font-size: var(--font-size-mobile-5xl);
+    line-height: var(--line-height-tight);
+    transition: background-color 0.2s ease;
+  }
+  
+  .chip-mobile:hover {
+    background-color: var(--color-interactive-mobile-hover);
+  }
+  
+  .chip-web {
+    font-family: var(--font-family-korean-primary);
+    background-color: var(--color-interactive-web);
+    color: var(--color-text-on-accent);
+    border-radius: 100px;
+    padding: 12px 24px;
+    font-weight: var(--font-weight-extrabold);
+    font-size: var(--font-size-mobile-5xl);
+    line-height: var(--line-height-tight);
+    transition: background-color 0.2s ease;
+  }
+  
+  .chip-web:hover {
+    background-color: var(--color-interactive-web-hover);
+  }
+  
+  /* Figma 스타일 타이틀 배경 */
+  .title-background {
+    background-color: var(--color-background-brand);
+    color: var(--color-text-on-brand);
+  }
+  
+  /* Desktop responsive styles */
+  @media (min-width: 768px) {
+    .typography-heading-h1 {
+      font-size: var(--font-size-desktop-6xl);
+    }
+    
+    .typography-heading-h2 {
+      font-size: var(--font-size-desktop-5xl);
+    }
+    
+    .typography-heading-h3 {
+      font-size: var(--font-size-desktop-4xl);
+    }
+    
+    .typography-heading-h4 {
+      font-size: var(--font-size-desktop-3xl);
+    }
+    
+    .typography-heading-h5 {
+      font-size: var(--font-size-desktop-2xl);
+    }
+    
+    .typography-heading-h6 {
+      font-size: var(--font-size-desktop-xl);
+    }
+    
+    .typography-body-large {
+      font-size: var(--font-size-desktop-lg);
+    }
+    
+    .typography-body-medium {
+      font-size: var(--font-size-desktop-base);
+    }
+    
+    .typography-body-small {
+      font-size: var(--font-size-desktop-sm);
+    }
+    
+    .typography-caption-large {
+      font-size: var(--font-size-desktop-sm);
+    }
+    
+    .typography-caption-small {
+      font-size: var(--font-size-desktop-xs);
+    }
+    
+    .typography-button-large {
+      font-size: var(--font-size-desktop-base);
+    }
+    
+    .typography-button-medium {
+      font-size: var(--font-size-desktop-sm);
+    }
+    
+    .typography-button-small {
+      font-size: var(--font-size-desktop-xs);
+    }
+    
+    .typography-code-inline {
+      font-size: var(--font-size-desktop-sm);
+    }
+    
+    .typography-code-block {
+      font-size: var(--font-size-desktop-sm);
+    }
+    
+    /* Figma Foundation 스타일 - 데스크톱 반응형 */
+    .typography-foundation {
+      font-size: var(--font-size-desktop-4xl); /* 32px */
+    }
+    
+    .typography-main-title {
+      font-size: var(--font-size-desktop-9xl); /* 96px */
+    }
+    
+    .typography-sub-title {
+      font-size: var(--font-size-desktop-9xl); /* 96px */
+    }
+    
+    .chip-mobile {
+      font-size: var(--font-size-desktop-5xl); /* 40px */
+    }
+    
+    .chip-web {
+      font-size: var(--font-size-desktop-5xl); /* 40px */
+    }
+  }
+}
