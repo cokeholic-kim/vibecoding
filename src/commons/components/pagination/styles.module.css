@@ -22,7 +22,6 @@
   cursor: pointer;
   font-family: var(--font-family-korean-primary);
   font-weight: var(--font-weight-medium);
-  transition: all 0.2s ease;
   outline: none;
   text-decoration: none;
   box-sizing: border-box;
