@@ -18,21 +18,28 @@
   cursor: not-allowed;
 }
 
-/* Hidden Input */
+/* Hidden Input - Flexbox 기반 */
 .hiddenInput {
-  position: absolute;
+  width: 0;
+  height: 0;
   opacity: 0;
   pointer-events: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
 }
 
-/* Toggle Base Styles */
+/* Toggle Base Styles - Flexbox 기반 */
 .toggle {
-  position: relative;
+  display: flex;
+  align-items: center;
   border-radius: 100px;
   transition: all 0.2s ease;
   outline: none;
   box-sizing: border-box;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .toggle:focus-within {
@@ -45,178 +52,173 @@
   cursor: not-allowed;
 }
 
-/* Thumb Styles */
+/* Thumb Styles - Figma 기반 Flexbox */
 .thumb {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  background-color: var(--color-background-surface);
+  background-color: #ffffff;
   border-radius: 50%;
   transition: all 0.2s ease;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin: 4px;
+  flex-shrink: 0;
 }
 
-/* Size Variants */
+/* Size Variants - Figma 기반 */
 .size-small {
-  width: 32px;
-  height: 18px;
+  width: 44px;
+  height: 24px;
 }
 
 .size-small .thumb {
-  width: 14px;
-  height: 14px;
-}
-
-.size-small.checked .thumb {
-  transform: translateX(14px);
-}
-
-.size-medium {
-  width: 40px;
-  height: 22px;
-}
-
-.size-medium .thumb {
   width: 18px;
   height: 18px;
 }
 
-.size-medium.checked .thumb {
-  transform: translateX(18px);
+.size-small.checked {
+  justify-content: flex-end;
+}
+
+.size-medium {
+  width: 58px;
+  height: 32px;
+}
+
+.size-medium .thumb {
+  width: 24px;
+  height: 24px;
+}
+
+.size-medium.checked {
+  justify-content: flex-end;
 }
 
 .size-large {
-  width: 48px;
-  height: 26px;
+  width: 72px;
+  height: 40px;
 }
 
 .size-large .thumb {
-  width: 22px;
-  height: 22px;
+  width: 32px;
+  height: 32px;
 }
 
-.size-large.checked .thumb {
-  transform: translateX(22px);
+.size-large.checked {
+  justify-content: flex-end;
 }
 
-/* Primary Variant - Light Theme */
+/* Primary Variant - Light Theme - Figma 기반 */
 .variant-primary.theme-light {
-  background-color: var(--color-border-primary);
-  border: 1px solid var(--color-border-primary);
+  background-color: #e4e4e4;
+  border: none;
 }
 
 .variant-primary.theme-light.checked {
-  background-color: var(--color-interactive-primary);
-  border-color: var(--color-interactive-primary);
+  background-color: #3ad84a;
+  border: none;
 }
 
 .variant-primary.theme-light:hover:not(.disabled) {
-  background-color: var(--color-border-secondary);
+  background-color: #d0d0d0;
 }
 
 .variant-primary.theme-light.checked:hover:not(.disabled) {
-  background-color: var(--color-interactive-primary-hover);
-  border-color: var(--color-interactive-primary-hover);
+  background-color: #2bc73a;
 }
 
-/* Primary Variant - Dark Theme */
+/* Primary Variant - Dark Theme - Figma 기반 */
 .variant-primary.theme-dark {
-  background-color: var(--color-border-primary);
-  border: 1px solid var(--color-border-primary);
+  background-color: #404040;
+  border: none;
 }
 
 .variant-primary.theme-dark.checked {
-  background-color: var(--color-interactive-primary);
-  border-color: var(--color-interactive-primary);
+  background-color: #3ad84a;
+  border: none;
 }
 
 .variant-primary.theme-dark:hover:not(.disabled) {
-  background-color: var(--color-border-secondary);
+  background-color: #525252;
 }
 
 .variant-primary.theme-dark.checked:hover:not(.disabled) {
-  background-color: var(--color-interactive-primary-hover);
-  border-color: var(--color-interactive-primary-hover);
+  background-color: #2bc73a;
 }
 
-/* Secondary Variant - Light Theme */
+/* Secondary Variant - Light Theme - Figma 기반 */
 .variant-secondary.theme-light {
-  background-color: var(--color-background-secondary);
-  border: 1px solid var(--color-border-secondary);
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
 }
 
 .variant-secondary.theme-light.checked {
-  background-color: var(--color-interactive-secondary);
-  border-color: var(--color-interactive-secondary);
+  background-color: #0ea5e9;
+  border: 1px solid #0ea5e9;
 }
 
 .variant-secondary.theme-light:hover:not(.disabled) {
-  background-color: var(--color-background-tertiary);
+  background-color: #e2e8f0;
 }
 
 .variant-secondary.theme-light.checked:hover:not(.disabled) {
-  background-color: var(--color-interactive-secondary-hover);
-  border-color: var(--color-interactive-secondary-hover);
+  background-color: #0284c7;
+  border-color: #0284c7;
 }
 
-/* Secondary Variant - Dark Theme */
+/* Secondary Variant - Dark Theme - Figma 기반 */
 .variant-secondary.theme-dark {
-  background-color: var(--color-background-secondary);
-  border: 1px solid var(--color-border-secondary);
+  background-color: #1e293b;
+  border: 1px solid #334155;
 }
 
 .variant-secondary.theme-dark.checked {
-  background-color: var(--color-interactive-secondary);
-  border-color: var(--color-interactive-secondary);
+  background-color: #38bdf8;
+  border: 1px solid #38bdf8;
 }
 
 .variant-secondary.theme-dark:hover:not(.disabled) {
-  background-color: var(--color-background-tertiary);
+  background-color: #334155;
 }
 
 .variant-secondary.theme-dark.checked:hover:not(.disabled) {
-  background-color: var(--color-interactive-secondary-hover);
-  border-color: var(--color-interactive-secondary-hover);
+  background-color: #0ea5e9;
+  border-color: #0ea5e9;
 }
 
-/* Tertiary Variant - Light Theme */
+/* Tertiary Variant - Light Theme - Figma 기반 */
 .variant-tertiary.theme-light {
-  background-color: var(--color-background-tertiary);
-  border: 1px solid var(--color-border-primary);
+  background-color: #fbbf24;
+  border: none;
 }
 
 .variant-tertiary.theme-light.checked {
-  background-color: var(--color-status-success);
-  border-color: var(--color-status-success);
+  background-color: #f59e0b;
+  border: none;
 }
 
 .variant-tertiary.theme-light:hover:not(.disabled) {
-  background-color: var(--color-border-primary);
+  background-color: #f59e0b;
 }
 
 .variant-tertiary.theme-light.checked:hover:not(.disabled) {
-  background-color: var(--color-interactive-primary);
-  border-color: var(--color-interactive-primary);
+  background-color: #d97706;
 }
 
-/* Tertiary Variant - Dark Theme */
+/* Tertiary Variant - Dark Theme - Figma 기반 */
 .variant-tertiary.theme-dark {
-  background-color: var(--color-background-tertiary);
-  border: 1px solid var(--color-border-primary);
+  background-color: #fb923c;
+  border: none;
 }
 
 .variant-tertiary.theme-dark.checked {
-  background-color: var(--color-status-success);
-  border-color: var(--color-status-success);
+  background-color: #ea580c;
+  border: none;
 }
 
 .variant-tertiary.theme-dark:hover:not(.disabled) {
-  background-color: var(--color-border-primary);
+  background-color: #ea580c;
 }
 
 .variant-tertiary.theme-dark.checked:hover:not(.disabled) {
-  background-color: var(--color-interactive-primary);
-  border-color: var(--color-interactive-primary);
+  background-color: #c2410c;
 }
 
 /* Label Styles */
