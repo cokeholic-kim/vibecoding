@@ -94,7 +94,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           disabled={disabled || currentPage === 1}
           aria-label="첫 페이지"
         >
-          <img src="/icons/leftdisabled_outline_light_m.svg" alt="" width="24" height="24" />
+          <img src="/icons/leftenable_outline_light_m.svg" alt="" width="24" height="24" />
         </button>
       )}
       
@@ -149,7 +149,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           disabled={disabled || currentPage === totalPages}
           aria-label="마지막 페이지"
         >
-          <img src="/icons/rightdisabled_outline_light_m.svg" alt="" width="24" height="24" />
+          <img src="/icons/rightenable_outline_light_m.svg" alt="" width="24" height="24" />
         </button>
       )}
     </div>
