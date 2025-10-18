@@ -1,0 +1,243 @@
+/* Input Container */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+/* Label Styles */
+.label {
+  font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.container.theme-light .label {
+  color: var(--color-text-primary);
+}
+
+.container.theme-dark .label {
+  color: var(--color-text-primary);
+}
+
+/* Input Base Styles */
+.input {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  outline: none;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.input:focus {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 0px;
+}
+
+.input:disabled,
+.input.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Size Variants */
+.size-small {
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 20px;
+  min-height: 32px;
+}
+
+.size-medium {
+  padding: 12px 16px;
+  font-size: 16px;
+  line-height: 24px;
+  min-height: 48px;
+}
+
+.size-large {
+  padding: 16px 20px;
+  font-size: 18px;
+  line-height: 28px;
+  min-height: 56px;
+}
+
+/* Primary Variant - Light Theme */
+.variant-primary.theme-light {
+  background-color: #ffffff;
+  color: var(--color-text-primary);
+  border: 1px solid #d4d3d3;
+}
+
+.variant-primary.theme-light:hover:not(:disabled) {
+  border-color: var(--color-interactive-primary);
+}
+
+.variant-primary.theme-light:focus:not(:disabled) {
+  border-color: var(--color-interactive-primary);
+}
+
+.variant-primary.theme-light::placeholder {
+  color: #ababab;
+}
+
+/* Primary Variant - Dark Theme */
+.variant-primary.theme-dark {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #404040;
+}
+
+.variant-primary.theme-dark:hover:not(:disabled) {
+  border-color: var(--color-interactive-primary);
+}
+
+.variant-primary.theme-dark:focus:not(:disabled) {
+  border-color: var(--color-interactive-primary);
+}
+
+.variant-primary.theme-dark::placeholder {
+  color: #666666;
+}
+
+/* Secondary Variant - Light Theme */
+.variant-secondary.theme-light {
+  background-color: #f8f9fa;
+  color: var(--color-text-primary);
+  border: 1px solid #e9ecef;
+}
+
+.variant-secondary.theme-light:hover:not(:disabled) {
+  border-color: #d4d3d3;
+  background-color: #ffffff;
+}
+
+.variant-secondary.theme-light:focus:not(:disabled) {
+  border-color: var(--color-interactive-primary);
+  background-color: #ffffff;
+}
+
+.variant-secondary.theme-light::placeholder {
+  color: #ababab;
+}
+
+/* Secondary Variant - Dark Theme */
+.variant-secondary.theme-dark {
+  background-color: #2a2a2a;
+  color: #ffffff;
+  border: 1px solid #404040;
+}
+
+.variant-secondary.theme-dark:hover:not(:disabled) {
+  border-color: #606060;
+  background-color: #1a1a1a;
+}
+
+.variant-secondary.theme-dark:focus:not(:disabled) {
+  border-color: var(--color-interactive-primary);
+  background-color: #1a1a1a;
+}
+
+.variant-secondary.theme-dark::placeholder {
+  color: #666666;
+}
+
+/* Tertiary Variant - Light Theme */
+.variant-tertiary.theme-light {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border: none;
+  border-bottom: 2px solid #e9ecef;
+  border-radius: 0;
+}
+
+.variant-tertiary.theme-light:hover:not(:disabled) {
+  border-bottom-color: #d4d3d3;
+}
+
+.variant-tertiary.theme-light:focus:not(:disabled) {
+  border-bottom-color: var(--color-interactive-primary);
+}
+
+.variant-tertiary.theme-light::placeholder {
+  color: #ababab;
+}
+
+/* Tertiary Variant - Dark Theme */
+.variant-tertiary.theme-dark {
+  background-color: transparent;
+  color: #ffffff;
+  border: none;
+  border-bottom: 2px solid #404040;
+  border-radius: 0;
+}
+
+.variant-tertiary.theme-dark:hover:not(:disabled) {
+  border-bottom-color: #606060;
+}
+
+.variant-tertiary.theme-dark:focus:not(:disabled) {
+  border-bottom-color: var(--color-interactive-primary);
+}
+
+.variant-tertiary.theme-dark::placeholder {
+  color: #666666;
+}
+
+/* Error State */
+.input.error {
+  border-color: var(--color-border-error);
+}
+
+.input.error:focus {
+  outline-color: var(--color-border-error);
+}
+
+/* Helper Text */
+.helperText {
+  font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-text-secondary);
+}
+
+/* Error Text */
+.errorText {
+  font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-status-error);
+}
+
+/* Desktop Responsive Styles */
+@media (min-width: 768px) {
+  .label {
+    font-size: 16px;
+  }
+
+  .size-small {
+    font-size: 14px;
+    min-height: 36px;
+  }
+
+  .size-medium {
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .size-large {
+    font-size: 18px;
+    min-height: 56px;
+  }
+
+  .helperText,
+  .errorText {
+    font-size: 14px;
+  }
+}
