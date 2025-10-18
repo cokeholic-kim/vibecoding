@@ -221,8 +221,8 @@ export type ColorFamily = keyof typeof COLORS;
 export type SemanticColorCategory = keyof typeof SEMANTIC_COLORS;
 
 // 색상 헬퍼 함수
-export const getColor = (family: ColorFamily, scale: ColorScale) => {
-  return COLORS[family][scale];
+export const getColor = (family: ColorFamily, scale: ColorScale): string => {
+  return COLORS[family][scale as keyof typeof COLORS[typeof family]];
 };
 
 export const getSemanticColor = (category: SemanticColorCategory, variant: string) => {

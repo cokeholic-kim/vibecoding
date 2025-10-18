@@ -1,0 +1,30 @@
+# Docker Compose 파일 버전 정의
+version: '3.8'
+
+services:
+  # 서비스 이름 (원하는 이름으로 변경 가능)
+  next-app:
+    # 현재 디렉토리의 Dockerfile을 사용하여 이미지를 빌드합니다.
+    build: .
+    # 컨테이너의 이름을 지정합니다.
+    container_name: my-nextjs-dev
+    # 포트 매핑 (호스트 포트:컨테이너 포트)
+    # 로컬 PC의 3000번 포트로 접속하면 컨테이너의 3000번 포트로 연결됩니다.
+    ports:
+      - "8000:8000"
+    # 볼륨 마운트 설정
+    volumes:
+      # - [호스트 경로]:[컨테이너 경로]
+      # 현재 디렉토리(.)를 컨테이너의 /usr/src/app 경로에 마운트합니다.
+      # 즉, 로컬에서 코드를 수정하면 실시간으로 컨테이너에 반영됩니다.
+      - .:/usr/src/app
+      # 하지만 위에서 마운트할 때 node_modules는 제외합니다.
+      # 이 설정을 통해 컨테이너는 Dockerfile에서 생성된 자체 node_modules를 사용하게 됩니다.
+      - /usr/src/app/node_modules
+    # 이 옵션들을 추가하면 docker-compose up 실행 후 컨테이너가 종료되지 않고 계속 실행됩니다.
+    # 이를 통해 'docker exec' 명령어로 실행 중인 컨테이너 터미널에 쉽게 접근할 수 있습니다.
+    stdin_open: true
+    tty: true
+    # 환경 변수가 필요한 경우 여기에 추가합니다.
+    # environment:
+    #   - DATABASE_URL=...

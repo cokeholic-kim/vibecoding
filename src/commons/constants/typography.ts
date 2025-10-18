@@ -369,7 +369,7 @@ export const getTypographyStyle = (
   category: keyof typeof TYPOGRAPHY_TOKENS,
   variant: string,
   device: Device
-) => {
+): Record<string, string> | undefined => {
   const token = TYPOGRAPHY_TOKENS[category][variant as keyof typeof TYPOGRAPHY_TOKENS[typeof category]];
   return token?.[device];
 };
@@ -390,16 +390,23 @@ export const createTypographyClass = (
 export const createResponsiveTypography = (
   category: keyof typeof TYPOGRAPHY_TOKENS,
   variant: string
-) => {
+): Record<string, string | Record<string, string>> => {
   const mobileStyle = getTypographyStyle(category, variant, 'mobile');
   const desktopStyle = getTypographyStyle(category, variant, 'desktop');
   
-  return {
-    // 모바일 기본
-    ...mobileStyle,
-    // 데스크톱 미디어 쿼리
-    '@media (min-width: 768px)': desktopStyle,
-  };
+  const result: Record<string, string | Record<string, string>> = {};
+  
+  // 모바일 기본 스타일 추가
+  if (mobileStyle) {
+    Object.assign(result, mobileStyle);
+  }
+  
+  // 데스크톱 미디어 쿼리 추가
+  if (desktopStyle) {
+    result['@media (min-width: 768px)'] = desktopStyle;
+  }
+  
+  return result;
 };
 
 // 언어별 폰트 패밀리 CSS 변수 매핑 (Figma Foundation 기반)
