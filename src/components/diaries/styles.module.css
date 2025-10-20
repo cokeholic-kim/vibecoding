@@ -18,15 +18,25 @@
   height: 48px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start; /* 좌측 정렬로 변경 */
 }
 
 .searchContent {
   display: flex;
   align-items: center;
   gap: 16px;
-  width: 100%;
-  max-width: 1050px;
+  width: 100%; /* 전체 너비 사용 */
+  box-sizing: border-box;
+}
+
+.searchLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.searchRight {
+  margin-left: auto; /* 버튼을 우측에 배치 */
 }
 
 /* Gap: 1168 * 42 - 배경색 제거 */
@@ -74,12 +84,15 @@
 /* Search 영역 컴포넌트 스타일링 */
 .filterSelect {
   width: 120px;
+  height: 48px;
 }
 
 .searchBar {
   width: 320px;
+  height: 48px;
 }
 
 .writeButton {
   width: 110px;
+  height: 48px;
 }

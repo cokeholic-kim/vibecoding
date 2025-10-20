@@ -40,34 +40,38 @@ const Diaries: React.FC = () => {
       {/* Search */}
       <div className={styles.search}>
         <div className={styles.searchContent}>
-          <Selectbox
-            variant="primary"
-            size="medium"
-            theme="light"
-            options={filterOptions}
-            value={selectedFilter}
-            onChange={handleFilterChange}
-            className={styles.filterSelect}
-          />
-          <SearchBar
-            variant="primary"
-            size="medium"
-            theme="light"
-            value={searchValue}
-            onChange={handleSearchChange}
-            onSearch={handleSearch}
-            placeholder="검색어를 입력해 주세요."
-            className={styles.searchBar}
-          />
-          <Button
-            variant="primary"
-            size="medium"
-            theme="light"
-            onClick={handleWriteDiary}
-            className={styles.writeButton}
-          >
-            일기쓰기
-          </Button>
+          <div className={styles.searchLeft}>
+            <Selectbox
+              variant="primary"
+              size="medium"
+              theme="light"
+              options={filterOptions}
+              value={selectedFilter}
+              onChange={handleFilterChange}
+              className={styles.filterSelect}
+            />
+            <SearchBar
+              variant="primary"
+              size="medium"
+              theme="light"
+              value={searchValue}
+              onChange={handleSearchChange}
+              onSearch={handleSearch}
+              placeholder="검색어를 입력해 주세요."
+              className={styles.searchBar}
+            />
+          </div>
+          <div className={styles.searchRight}>
+            <Button
+              variant="primary"
+              size="medium"
+              theme="light"
+              onClick={handleWriteDiary}
+              className={styles.writeButton}
+            >
+              일기쓰기
+            </Button>
+          </div>
         </div>
       </div>
       
