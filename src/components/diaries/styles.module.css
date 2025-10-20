@@ -1,0 +1,74 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1168px;
+  margin: 0 auto;
+}
+
+/* Gap: 1168 * 32 */
+.gap {
+  width: 1168px;
+  height: 32px;
+  background-color: var(--color-background-secondary);
+}
+
+/* Search: 1168 * 48 */
+.search {
+  width: 1168px;
+  height: 48px;
+  background-color: var(--color-background-surface);
+  border: 1px solid var(--color-border-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-korean-primary);
+}
+
+/* Gap: 1168 * 42 */
+.gap2 {
+  width: 1168px;
+  height: 42px;
+  background-color: var(--color-background-secondary);
+}
+
+/* Main: 1168 * 936 */
+.main {
+  width: 1168px;
+  height: 936px;
+  background-color: var(--color-background-surface);
+  border: 1px solid var(--color-border-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-korean-primary);
+}
+
+/* Gap: 1168 * 40 */
+.gap3 {
+  width: 1168px;
+  height: 40px;
+  background-color: var(--color-background-secondary);
+}
+
+/* Pagination: 1168 * 32 */
+.pagination {
+  width: 1168px;
+  height: 32px;
+  background-color: var(--color-background-surface);
+  border: 1px solid var(--color-border-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-korean-primary);
+}
+
+/* Gap: 1168 * 40 */
+.gap4 {
+  width: 1168px;
+  height: 40px;
+  background-color: var(--color-background-secondary);
+}
