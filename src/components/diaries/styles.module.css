@@ -6,31 +6,33 @@
   margin: 0 auto;
 }
 
-/* Gap: 1168 * 32 */
+/* Gap: 1168 * 32 - 배경색 제거 */
 .gap {
   width: 1168px;
   height: 32px;
-  background-color: var(--color-background-secondary);
 }
 
 /* Search: 1168 * 48 */
 .search {
   width: 1168px;
   height: 48px;
-  background-color: var(--color-background-surface);
-  border: 1px solid var(--color-border-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-secondary);
-  font-family: var(--font-family-korean-primary);
 }
 
-/* Gap: 1168 * 42 */
+.searchContent {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1050px;
+}
+
+/* Gap: 1168 * 42 - 배경색 제거 */
 .gap2 {
   width: 1168px;
   height: 42px;
-  background-color: var(--color-background-secondary);
 }
 
 /* Main: 1168 * 936 */
@@ -38,7 +40,6 @@
   width: 1168px;
   height: 936px;
   background-color: var(--color-background-surface);
-  border: 1px solid var(--color-border-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -46,11 +47,10 @@
   font-family: var(--font-family-korean-primary);
 }
 
-/* Gap: 1168 * 40 */
+/* Gap: 1168 * 40 - 배경색 제거 */
 .gap3 {
   width: 1168px;
   height: 40px;
-  background-color: var(--color-background-secondary);
 }
 
 /* Pagination: 1168 * 32 */
@@ -58,7 +58,6 @@
   width: 1168px;
   height: 32px;
   background-color: var(--color-background-surface);
-  border: 1px solid var(--color-border-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -66,9 +65,21 @@
   font-family: var(--font-family-korean-primary);
 }
 
-/* Gap: 1168 * 40 */
+/* Gap: 1168 * 40 - 배경색 제거 */
 .gap4 {
   width: 1168px;
   height: 40px;
-  background-color: var(--color-background-secondary);
+}
+
+/* Search 영역 컴포넌트 스타일링 */
+.filterSelect {
+  width: 120px;
+}
+
+.searchBar {
+  width: 320px;
+}
+
+.writeButton {
+  width: 110px;
 }
