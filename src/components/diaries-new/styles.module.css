@@ -9,6 +9,12 @@
   padding: 24px;
   box-sizing: border-box;
   font-family: var(--font-family-korean-primary);
+  /* 모달 구분을 위한 그림자 효과 - Figma 스타일 */
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  /* 배경과의 구분을 위한 미세한 보더 */
+  border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 /* Header Styles */
