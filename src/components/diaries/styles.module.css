@@ -51,10 +51,11 @@
   height: 936px;
   background-color: var(--color-background-surface);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-start;
   color: var(--color-text-primary);
   font-family: var(--font-family-korean-primary);
+  padding: 0;
 }
 
 /* Gap: 1168 * 40 - 배경색 제거 */
@@ -73,6 +74,11 @@
   justify-content: center;
   color: var(--color-text-secondary);
   font-family: var(--font-family-korean-primary);
+}
+
+/* Pagination Component Styles - Figma 디자인 기반 */
+.paginationComponent {
+  width: 288px; /* Figma 디자인 크기 */
 }
 
 /* Gap: 1168 * 40 - 배경색 제거 */
@@ -95,4 +101,120 @@
 .writeButton {
   width: 110px;
   height: 48px;
+}
+
+/* 일기 그리드 레이아웃 */
+.diaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 274px);
+  grid-template-rows: repeat(3, 296px);
+  gap: 24px;
+  width: 100%;
+  height: 100%;
+}
+
+/* 일기 카드 스타일 */
+.diaryCard {
+  width: 274px;
+  height: 296px;
+  background-color: var(--color-background-surface);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.diaryCard:hover {
+  transform: translateY(-2px);
+}
+
+/* 카드 이미지 컨테이너 */
+.cardImageContainer {
+  position: relative;
+  width: 274px;
+  height: 208px;
+  overflow: hidden;
+}
+
+/* 카드 이미지 - border-radius 16px로 통일 */
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px 16px 16px 16px;
+}
+
+/* 닫기 버튼 */
+.closeButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  background-color: var(--color-background-surface);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.closeButton:hover {
+  background-color: var(--color-background-secondary);
+}
+
+.closeButton img {
+  width: 16px;
+  height: 16px;
+}
+
+/* 카드 콘텐츠 - height 제거 */
+.cardContent {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 카드 헤더 (감정 + 날짜) */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* 감정 텍스트 */
+.emotionText {
+  font-family: var(--font-family-korean-primary);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 20px;
+  letter-spacing: -0.14px;
+}
+
+/* 날짜 텍스트 */
+.dateText {
+  font-family: var(--font-family-korean-primary);
+  font-size: 14px;
+  font-weight: var(--font-weight-normal);
+  line-height: 24px;
+  letter-spacing: -0.14px;
+  color: var(--color-text-secondary);
+}
+
+/* 카드 타이틀 */
+.cardTitle {
+  font-family: var(--font-family-korean-primary);
+  font-size: 18px;
+  font-weight: var(--font-weight-bold);
+  line-height: 24px;
+  letter-spacing: -0.18px;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
