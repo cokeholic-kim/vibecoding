@@ -106,6 +106,16 @@ const fruitOptions = [
   { value: 'strawberry', label: '딸기' },
 ];
 
+// 피그마 디자인에 맞는 감정 옵션
+const emotionOptions = [
+  { value: 'all', label: '전체' },
+  { value: 'happy', label: '행복해요' },
+  { value: 'sad', label: '슬퍼요' },
+  { value: 'surprised', label: '놀랐어요' },
+  { value: 'angry', label: '화나요' },
+  { value: 'etc', label: '기타' },
+];
+
 const cityOptions = [
   { value: 'seoul', label: '서울' },
   { value: 'busan', label: '부산' },
@@ -402,5 +412,142 @@ export const Interactive: Story = {
     label: '선호하는 프레임워크',
     placeholder: '프레임워크를 선택하세요',
     helperText: '가장 자주 사용하는 프론트엔드 프레임워크를 선택해주세요',
+  },
+};
+
+// 피그마 디자인 기반 감정 셀렉트박스 (라이트 모드)
+export const FigmaEmotionLight: Story = {
+  args: {
+    options: emotionOptions,
+    value: 'all',
+    theme: 'light',
+    size: 'medium',
+    variant: 'primary',
+  },
+  parameters: {
+    backgrounds: { default: 'light' },
+  },
+};
+
+// 피그마 디자인 기반 감정 셀렉트박스 (다크 모드)
+export const FigmaEmotionDark: Story = {
+  args: {
+    options: emotionOptions,
+    value: 'all',
+    theme: 'dark',
+    size: 'medium',
+    variant: 'primary',
+  },
+  parameters: {
+    backgrounds: { default: 'dark' },
+  },
+};
+
+// 피그마 디자인 비교 (라이트 vs 다크)
+export const FigmaDesignComparison: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: '40px', alignItems: 'flex-start' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 'bold' }}>라이트 모드</h3>
+        <Selectbox
+          options={emotionOptions}
+          value="all"
+          theme="light"
+          size="medium"
+          variant="primary"
+        />
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 'bold', color: '#ffffff' }}>다크 모드</h3>
+        <div style={{ backgroundColor: '#000000', padding: '20px', borderRadius: '8px' }}>
+          <Selectbox
+            options={emotionOptions}
+            value="all"
+            theme="dark"
+            size="medium"
+            variant="primary"
+          />
+        </div>
+      </div>
+    </div>
+  ),
+  parameters: {
+    backgrounds: { default: 'light' },
+  },
+};
+
+// 개선된 간격 및 호버 효과 테스트
+export const ImprovedSpacingAndHover: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', padding: '20px' }}>
+      <div>
+        <h3 style={{ margin: '0 0 16px 0', fontSize: '16px', fontWeight: 'bold' }}>
+          라이트 모드 - 개선된 간격 및 호버
+        </h3>
+        <Selectbox
+          options={emotionOptions}
+          theme="light"
+          size="medium"
+          variant="primary"
+          placeholder="감정을 선택하세요"
+        />
+      </div>
+      <div style={{ backgroundColor: '#000000', padding: '20px', borderRadius: '8px' }}>
+        <h3 style={{ margin: '0 0 16px 0', fontSize: '16px', fontWeight: 'bold', color: '#ffffff' }}>
+          다크 모드 - 개선된 간격 및 호버
+        </h3>
+        <Selectbox
+          options={emotionOptions}
+          theme="dark"
+          size="medium"
+          variant="primary"
+          placeholder="감정을 선택하세요"
+        />
+      </div>
+    </div>
+  ),
+  parameters: {
+    backgrounds: { default: 'light' },
+  },
+};
+
+// 100% 너비 옵션 테스트 (피그마 정확한 구현)
+export const FullWidthOptions: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', padding: '20px', maxWidth: '300px' }}>
+      <div>
+        <h3 style={{ margin: '0 0 16px 0', fontSize: '16px', fontWeight: 'bold' }}>
+          라이트 모드 - 100% 너비 옵션
+        </h3>
+        <p style={{ margin: '0 0 16px 0', fontSize: '14px', color: '#666' }}>
+          선택된 영역이 드롭다운 전체 너비를 채우는지 확인하세요
+        </p>
+        <Selectbox
+          options={emotionOptions}
+          value="all"
+          theme="light"
+          size="medium"
+          variant="primary"
+        />
+      </div>
+      <div style={{ backgroundColor: '#000000', padding: '20px', borderRadius: '8px' }}>
+        <h3 style={{ margin: '0 0 16px 0', fontSize: '16px', fontWeight: 'bold', color: '#ffffff' }}>
+          다크 모드 - 100% 너비 옵션
+        </h3>
+        <p style={{ margin: '0 0 16px 0', fontSize: '14px', color: '#ccc' }}>
+          선택된 영역이 드롭다운 전체 너비를 채우는지 확인하세요
+        </p>
+        <Selectbox
+          options={emotionOptions}
+          value="all"
+          theme="dark"
+          size="medium"
+          variant="primary"
+        />
+      </div>
+    </div>
+  ),
+  parameters: {
+    backgrounds: { default: 'light' },
   },
 };

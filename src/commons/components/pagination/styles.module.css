@@ -43,6 +43,25 @@
   padding: 0;
 }
 
+/* Navigation icon color adjustments */
+/* Light theme */
+.theme-light .navButton img {
+  filter: none;
+}
+
+.theme-light .navButton:disabled img {
+  filter: brightness(0.4) opacity(0.6);
+}
+
+/* Dark theme */
+.theme-dark .navButton img {
+  filter: invert(1) brightness(0.8);
+}
+
+.theme-dark .navButton:disabled img {
+  filter: invert(1) brightness(0.3) opacity(0.5);
+}
+
 /* Ellipsis */
 .ellipsis {
   display: flex;
@@ -143,20 +162,21 @@
 
 /* Primary Variant - Dark Theme */
 .variant-primary.theme-dark .pageButton {
-  background-color: transparent;
-  color: var(--color-text-primary);
-  border: 1px solid var(--color-border-primary);
+  background-color: #1c1c1c;
+  color: #777777;
+  border: none;
+  font-weight: 400;
 }
 
 .variant-primary.theme-dark .pageButton:hover:not(:disabled):not(.active) {
-  background-color: var(--color-background-secondary);
-  border-color: var(--color-interactive-primary);
+  background-color: #2a2a2a;
+  color: #ffffff;
 }
 
 .variant-primary.theme-dark .pageButton.active {
-  background-color: var(--color-interactive-primary);
-  color: var(--color-text-on-accent);
-  border-color: var(--color-interactive-primary);
+  background-color: #333333;
+  color: #e4e4e4;
+  font-weight: 500;
 }
 
 .variant-primary.theme-dark .ellipsis {
@@ -187,20 +207,21 @@
 
 /* Secondary Variant - Dark Theme */
 .variant-secondary.theme-dark .pageButton {
-  background-color: var(--color-background-secondary);
-  color: var(--color-text-primary);
-  border: 1px solid var(--color-border-secondary);
+  background-color: #1c1c1c;
+  color: #777777;
+  border: none;
+  font-weight: 400;
 }
 
 .variant-secondary.theme-dark .pageButton:hover:not(:disabled):not(.active) {
-  background-color: var(--color-background-tertiary);
-  border-color: var(--color-border-primary);
+  background-color: #2a2a2a;
+  color: #ffffff;
 }
 
 .variant-secondary.theme-dark .pageButton.active {
-  background-color: var(--color-interactive-secondary);
-  color: var(--color-text-on-accent);
-  border-color: var(--color-interactive-secondary);
+  background-color: #333333;
+  color: #e4e4e4;
+  font-weight: 500;
 }
 
 .variant-secondary.theme-dark .ellipsis {
@@ -230,17 +251,20 @@
 /* Tertiary Variant - Dark Theme */
 .variant-tertiary.theme-dark .pageButton {
   background-color: transparent;
-  color: var(--color-text-primary);
+  color: #777777;
   border: none;
+  font-weight: 400;
 }
 
 .variant-tertiary.theme-dark .pageButton:hover:not(:disabled):not(.active) {
-  background-color: var(--color-background-secondary);
+  background-color: #2a2a2a;
+  color: #ffffff;
 }
 
 .variant-tertiary.theme-dark .pageButton.active {
-  background-color: var(--color-interactive-primary);
-  color: var(--color-text-on-accent);
+  background-color: #333333;
+  color: #e4e4e4;
+  font-weight: 500;
 }
 
 .variant-tertiary.theme-dark .ellipsis {

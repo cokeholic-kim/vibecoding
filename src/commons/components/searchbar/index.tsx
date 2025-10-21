@@ -3,7 +3,7 @@
 import React, { useState, forwardRef } from 'react';
 import styles from './styles.module.css';
 
-export interface SearchProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'onChange'> {
+export interface SearchBarProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'onChange'> {
   variant?: 'primary' | 'secondary' | 'tertiary';
   size?: 'small' | 'medium' | 'large';
   theme?: 'light' | 'dark';
@@ -17,7 +17,7 @@ export interface SearchProps extends Omit<React.InputHTMLAttributes<HTMLInputEle
   onChange?: (value: string) => void;
 }
 
-export const Search = forwardRef<HTMLInputElement, SearchProps>(({
+export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(({
   variant = 'primary',
   size = 'medium',
   theme = 'light',
@@ -32,7 +32,7 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(({
   className,
   disabled,
   value,
-  placeholder = '검색어를 입력하세요',
+  placeholder = '검색어를 입력해 주세요.',
   ...props
 }, ref) => {
   const [inputValue, setInputValue] = useState<string>(String(value || ''));
@@ -101,14 +101,12 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(({
             className={styles.searchIcon}
             onClick={handleSearchClick}
             disabled={disabled}
+            aria-label="검색"
           >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
               <path
-                d="M7.333 12.667A5.333 5.333 0 1 0 7.333 2a5.333 5.333 0 0 0 0 10.667ZM14 14l-2.9-2.9"
-                stroke="currentColor"
-                strokeWidth="1.33"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                fill="currentColor"
               />
             </svg>
           </button>
@@ -129,14 +127,12 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(({
             className={styles.clearButton}
             onClick={handleClearClick}
             disabled={disabled}
+            aria-label="검색어 지우기"
           >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
               <path
-                d="M12 4L4 12M4 4l8 8"
-                stroke="currentColor"
-                strokeWidth="1.33"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                fill="currentColor"
               />
             </svg>
           </button>
@@ -156,6 +152,6 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(({
   );
 });
 
-Search.displayName = 'Search';
+SearchBar.displayName = 'SearchBar';
 
-export default Search;
+export default SearchBar;

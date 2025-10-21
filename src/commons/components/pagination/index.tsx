@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import styles from './styles.module.css';
 
 export interface PaginationProps {
@@ -10,8 +11,7 @@ export interface PaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
-  showFirstLast?: boolean;
-  showPrevNext?: boolean;
+  showNavigation?: boolean;
   maxVisiblePages?: number;
   className?: string;
   disabled?: boolean;
@@ -24,8 +24,7 @@ export const Pagination: React.FC<PaginationProps> = ({
   currentPage,
   totalPages,
   onPageChange,
-  showFirstLast = true,
-  showPrevNext = true,
+  showNavigation = true,
   maxVisiblePages = 5,
   className,
   disabled = false
@@ -74,6 +73,12 @@ export const Pagination: React.FC<PaginationProps> = ({
     }
   };
 
+  const getNavigationIcon = (direction: 'left' | 'right') => {
+    const prefix = direction === 'left' ? 'left' : 'right';
+    
+    return `/icons/${prefix}enable_outline_light_m.svg`;
+  };
+
   const containerClasses = [
     styles.container,
     styles[`variant-${variant}`],
@@ -87,34 +92,18 @@ export const Pagination: React.FC<PaginationProps> = ({
 
   return (
     <div className={containerClasses}>
-      {showFirstLast && (
-        <button
-          className={`${styles.pageButton} ${styles.navButton}`}
-          onClick={() => handlePageClick(1)}
-          disabled={disabled || currentPage === 1}
-          aria-label="첫 페이지"
-        >
-          <img 
-            src={disabled || currentPage === 1 ? "/icons/leftdisabled_outline_light_m.svg" : "/icons/leftenable_outline_light_m.svg"} 
-            alt="" 
-            width="24" 
-            height="24" 
-          />
-        </button>
-      )}
-      
-      {showPrevNext && (
+      {showNavigation && (
         <button
           className={`${styles.pageButton} ${styles.navButton}`}
           onClick={() => handlePageClick(currentPage - 1)}
           disabled={disabled || currentPage === 1}
           aria-label="이전 페이지"
         >
-          <img 
-            src={disabled || currentPage === 1 ? "/icons/leftdisabled_outline_light_m.svg" : "/icons/leftenable_outline_light_m.svg"} 
+          <Image 
+            src={getNavigationIcon('left')} 
             alt="" 
-            width="24" 
-            height="24" 
+            width={24} 
+            height={24} 
           />
         </button>
       )}
@@ -141,34 +130,18 @@ export const Pagination: React.FC<PaginationProps> = ({
         </React.Fragment>
       ))}
 
-      {showPrevNext && (
+      {showNavigation && (
         <button
           className={`${styles.pageButton} ${styles.navButton}`}
           onClick={() => handlePageClick(currentPage + 1)}
           disabled={disabled || currentPage === totalPages}
           aria-label="다음 페이지"
         >
-          <img 
-            src={disabled || currentPage === totalPages ? "/icons/rightdisabled_outline_light_m.svg" : "/icons/rightenable_outline_light_m.svg"} 
+          <Image 
+            src={getNavigationIcon('right')} 
             alt="" 
-            width="24" 
-            height="24" 
-          />
-        </button>
-      )}
-
-      {showFirstLast && (
-        <button
-          className={`${styles.pageButton} ${styles.navButton}`}
-          onClick={() => handlePageClick(totalPages)}
-          disabled={disabled || currentPage === totalPages}
-          aria-label="마지막 페이지"
-        >
-          <img 
-            src={disabled || currentPage === totalPages ? "/icons/rightdisabled_outline_light_m.svg" : "/icons/rightenable_outline_light_m.svg"} 
-            alt="" 
-            width="24" 
-            height="24" 
+            width={24} 
+            height={24} 
           />
         </button>
       )}

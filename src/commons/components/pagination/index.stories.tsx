@@ -55,16 +55,9 @@ const meta: Meta<typeof Pagination> = {
       control: { type: 'number', min: 1 },
       description: '전체 페이지 수',
     },
-    showFirstLast: {
+    showNavigation: {
       control: { type: 'boolean' },
-      description: '첫 페이지/마지막 페이지 버튼 표시 여부',
-      table: {
-        defaultValue: { summary: 'true' },
-      },
-    },
-    showPrevNext: {
-      control: { type: 'boolean' },
-      description: '이전/다음 페이지 버튼 표시 여부',
+      description: '이전/다음 페이지 네비게이션 버튼 표시 여부',
       table: {
         defaultValue: { summary: 'true' },
       },
@@ -248,42 +241,11 @@ export const MiddlePage: Story = {
 };
 
 // 옵션별 스토리들
-export const WithoutFirstLast: Story = {
+export const WithoutNavigation: Story = {
   args: {
     currentPage: 5,
     totalPages: 20,
-    showFirstLast: false,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: '첫 페이지/마지막 페이지 버튼이 없는 페이지네이션입니다.',
-      },
-    },
-  },
-};
-
-export const WithoutPrevNext: Story = {
-  args: {
-    currentPage: 5,
-    totalPages: 20,
-    showPrevNext: false,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: '이전/다음 페이지 버튼이 없는 페이지네이션입니다.',
-      },
-    },
-  },
-};
-
-export const MinimalNavigation: Story = {
-  args: {
-    currentPage: 5,
-    totalPages: 20,
-    showFirstLast: false,
-    showPrevNext: false,
+    showNavigation: false,
   },
   parameters: {
     docs: {
@@ -428,13 +390,22 @@ export const LightThemeVariants: Story = {
 // Dark Theme 모든 조합
 export const DarkThemeVariants: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', padding: '20px', backgroundColor: '#1a1a1a', minHeight: '100vh' }}>
       <div>
-        <h3 style={{ margin: '0 0 16px 0', color: 'white' }}>Dark Theme - All Variants</h3>
+        <h3 style={{ margin: '0 0 16px 0', color: 'white' }}>Dark Theme - All Variants (개선된 피그마 디자인)</h3>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <Pagination theme="dark" variant="primary" currentPage={3} totalPages={10} onPageChange={() => {}} />
-          <Pagination theme="dark" variant="secondary" currentPage={3} totalPages={10} onPageChange={() => {}} />
-          <Pagination theme="dark" variant="tertiary" currentPage={3} totalPages={10} onPageChange={() => {}} />
+          <div>
+            <p style={{ color: '#a0a0a0', fontSize: '14px', margin: '0 0 8px 0' }}>Primary - 흰색 활성 버튼</p>
+            <Pagination theme="dark" variant="primary" currentPage={3} totalPages={10} onPageChange={() => {}} />
+          </div>
+          <div>
+            <p style={{ color: '#a0a0a0', fontSize: '14px', margin: '0 0 8px 0' }}>Secondary - 파란색 활성 버튼</p>
+            <Pagination theme="dark" variant="secondary" currentPage={3} totalPages={10} onPageChange={() => {}} />
+          </div>
+          <div>
+            <p style={{ color: '#a0a0a0', fontSize: '14px', margin: '0 0 8px 0' }}>Tertiary - 흰색 활성 버튼 (보더 없음)</p>
+            <Pagination theme="dark" variant="tertiary" currentPage={3} totalPages={10} onPageChange={() => {}} />
+          </div>
         </div>
       </div>
       <div>
@@ -445,13 +416,30 @@ export const DarkThemeVariants: Story = {
           <Pagination theme="dark" size="large" currentPage={3} totalPages={10} onPageChange={() => {}} />
         </div>
       </div>
+      <div>
+        <h3 style={{ margin: '0 0 16px 0', color: 'white' }}>Dark Theme - Navigation Icons Test (개선됨)</h3>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'center' }}>
+          <div>
+            <p style={{ color: '#a0a0a0', fontSize: '14px', margin: '0 0 8px 0', textAlign: 'center' }}>첫 페이지 (이전 아이콘 항상 표시, 색상만 변경)</p>
+            <Pagination theme="dark" currentPage={1} totalPages={10} onPageChange={() => {}} />
+          </div>
+          <div>
+            <p style={{ color: '#a0a0a0', fontSize: '14px', margin: '0 0 8px 0', textAlign: 'center' }}>중간 페이지 (모든 아이콘 활성)</p>
+            <Pagination theme="dark" currentPage={5} totalPages={10} onPageChange={() => {}} />
+          </div>
+          <div>
+            <p style={{ color: '#a0a0a0', fontSize: '14px', margin: '0 0 8px 0', textAlign: 'center' }}>마지막 페이지 (다음 아이콘 항상 표시, 색상만 변경)</p>
+            <Pagination theme="dark" currentPage={10} totalPages={10} onPageChange={() => {}} />
+          </div>
+        </div>
+      </div>
     </div>
   ),
   parameters: {
     backgrounds: { default: 'dark' },
     docs: {
       description: {
-        story: 'Dark theme에서의 모든 variant와 size 조합입니다.',
+        story: '개선된 Dark theme에서의 모든 variant와 size 조합입니다. 피그마 디자인에 맞춰 색상과 아이콘이 개선되었습니다.',
       },
     },
   },
@@ -561,6 +549,83 @@ export const AccessibilityTest: Story = {
     docs: {
       description: {
         story: '접근성 속성들이 적용된 페이지네이션을 테스트할 수 있습니다.',
+      },
+    },
+  },
+};
+
+// 다크모드 개선 전후 비교
+export const DarkModeComparison: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '40px', padding: '20px', backgroundColor: '#1a1a1a', minHeight: '100vh' }}>
+      <div>
+        <h2 style={{ color: 'white', margin: '0 0 24px 0' }}>다크모드 페이지네이션 개선 결과</h2>
+        
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
+          <div>
+            <h3 style={{ color: '#a0a0a0', margin: '0 0 16px 0' }}>Primary Variant</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div>
+                <p style={{ color: '#666', fontSize: '12px', margin: '0 0 4px 0' }}>일반 상태</p>
+                <Pagination theme="dark" variant="primary" currentPage={2} totalPages={5} onPageChange={() => {}} />
+              </div>
+              <div>
+                <p style={{ color: '#666', fontSize: '12px', margin: '0 0 4px 0' }}>첫/마지막 페이지</p>
+                <div style={{ display: 'flex', gap: '16px' }}>
+                  <Pagination theme="dark" variant="primary" currentPage={1} totalPages={5} onPageChange={() => {}} />
+                  <Pagination theme="dark" variant="primary" currentPage={5} totalPages={5} onPageChange={() => {}} />
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h3 style={{ color: '#a0a0a0', margin: '0 0 16px 0' }}>Secondary Variant</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div>
+                <p style={{ color: '#666', fontSize: '12px', margin: '0 0 4px 0' }}>일반 상태</p>
+                <Pagination theme="dark" variant="secondary" currentPage={2} totalPages={5} onPageChange={() => {}} />
+              </div>
+              <div>
+                <p style={{ color: '#666', fontSize: '12px', margin: '0 0 4px 0' }}>첫/마지막 페이지</p>
+                <div style={{ display: 'flex', gap: '16px' }}>
+                  <Pagination theme="dark" variant="secondary" currentPage={1} totalPages={5} onPageChange={() => {}} />
+                  <Pagination theme="dark" variant="secondary" currentPage={5} totalPages={5} onPageChange={() => {}} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div style={{ marginTop: '32px' }}>
+          <h3 style={{ color: '#a0a0a0', margin: '0 0 16px 0' }}>Tertiary Variant</h3>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div>
+              <p style={{ color: '#666', fontSize: '12px', margin: '0 0 4px 0' }}>일반 상태 (보더 없음)</p>
+              <Pagination theme="dark" variant="tertiary" currentPage={3} totalPages={7} onPageChange={() => {}} />
+            </div>
+          </div>
+        </div>
+        
+        <div style={{ marginTop: '32px', padding: '16px', backgroundColor: '#2a2a2a', borderRadius: '8px' }}>
+          <h4 style={{ color: 'white', margin: '0 0 12px 0' }}>개선 사항</h4>
+          <ul style={{ color: '#a0a0a0', fontSize: '14px', margin: 0, paddingLeft: '20px' }}>
+            <li>Primary/Tertiary: 활성 버튼이 흰색 배경으로 명확한 대비</li>
+            <li>Secondary: 파란색 활성 버튼으로 차별화</li>
+            <li>네비게이션 아이콘: 항상 표시되며 비활성 시 색상만 변경 (피그마 디자인 일치)</li>
+            <li>전체적인 색상 대비 개선으로 가독성 향상</li>
+            <li>피그마 디자인 시스템과 일치하는 색상 팔레트</li>
+            <li>아이콘 가시성 개선: 첫/마지막 페이지에서도 아이콘이 항상 보임</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  ),
+  parameters: {
+    backgrounds: { default: 'dark' },
+    docs: {
+      description: {
+        story: '다크모드 페이지네이션의 개선 전후를 비교하고 주요 개선 사항을 보여줍니다.',
       },
     },
   },

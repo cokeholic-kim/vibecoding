@@ -112,9 +112,9 @@ export const Selectbox = forwardRef<HTMLDivElement, SelectboxProps>(({
             {selectedOption ? selectedOption.label : placeholder}
           </span>
           <div className={styles.arrow}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
               <path
-                d="M4 6L8 10L12 6"
+                d="M7 10L12 15L17 10"
                 stroke="currentColor"
                 strokeWidth="1.5"
                 strokeLinecap="round"
@@ -133,7 +133,7 @@ export const Selectbox = forwardRef<HTMLDivElement, SelectboxProps>(({
                 } ${option.disabled ? styles.optionDisabled : ''}`}
                 onClick={() => !option.disabled && handleOptionClick(option.value)}
               >
-                {option.label}
+                <span>{option.label}</span>
               </div>
             ))}
           </div>
