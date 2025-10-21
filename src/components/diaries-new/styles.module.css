@@ -170,8 +170,16 @@
 
 .closeButton {
   width: 104px !important;
+  padding: 12px 8px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .submitButton {
   width: 104px !important;
+  padding: 12px 8px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
