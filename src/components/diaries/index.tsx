@@ -6,7 +6,7 @@ import { Selectbox } from '@/commons/components/selectbox';
 import { SearchBar } from '@/commons/components/searchbar';
 import { Button } from '@/commons/components/button';
 import { Pagination } from '@/commons/components/pagination';
-import { EmotionType, EMOTION_CONFIG, ImageSize, getEmotionImage } from '@/commons/constants/enum';
+import { EmotionType, EMOTION_CONFIG } from '@/commons/constants/enum';
 
 // 일기 데이터 타입 정의
 interface DiaryEntry {
