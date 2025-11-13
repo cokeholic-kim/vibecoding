@@ -1,17 +1,34 @@
+"use client";
+
 import React from 'react';
 import styles from './styles.module.css';
+import { useLinkRouting } from './hooks/index.link.routing.hook';
 
 export interface CommonLayoutProps {
   children: React.ReactNode;
 }
 
 export const CommonLayout: React.FC<CommonLayoutProps> = ({ children }) => {
+  const {
+    handleLogoClick,
+    handleDiariesTabClick,
+    handlePicturesTabClick,
+    getDiariesTabClass,
+    getPicturesTabClass,
+    getDiariesTabTextClass,
+    getPicturesTabTextClass,
+  } = useLinkRouting();
+
   return (
     <div className={styles.container}>
       {/* Header */}
-      <header className={styles.header}>
+      <header className={styles.header} data-testid="layout-header">
         <div className={styles.headerContent}>
-          <div className={styles.logo}>
+          <div 
+            className={styles.logo} 
+            onClick={handleLogoClick}
+            data-testid="header-logo"
+          >
             <span className={styles.logoText}>민지의 다이어리</span>
           </div>
         </div>
@@ -31,13 +48,31 @@ export const CommonLayout: React.FC<CommonLayoutProps> = ({ children }) => {
       <div className={styles.gap}></div>
 
       {/* Navigation */}
-      <nav className={styles.navigation}>
+      <nav className={styles.navigation} data-testid="layout-navigation">
         <div className={styles.navigationContent}>
-          <div className={`${styles.tab} ${styles.tabActive}`}>
-            <span className={`${styles.tabText} typography-heading-h6`}>일기보관함</span>
+          <div 
+            className={`${styles.tab} ${getDiariesTabClass() ? styles.tabActive : ''}`}
+            onClick={handleDiariesTabClick}
+            data-testid="nav-tab-diaries"
+          >
+            <span 
+              className={`${styles[getDiariesTabTextClass()]} typography-heading-h6`}
+              data-testid="nav-tab-diaries-text"
+            >
+              일기보관함
+            </span>
           </div>
-          <div className={styles.tab}>
-            <span className={`${styles.tabTextInactive} typography-heading-h6`}>사진보관함</span>
+          <div 
+            className={`${styles.tab} ${getPicturesTabClass() ? styles.tabActive : ''}`}
+            onClick={handlePicturesTabClick}
+            data-testid="nav-tab-pictures"
+          >
+            <span 
+              className={`${styles[getPicturesTabTextClass()]} typography-heading-h6`}
+              data-testid="nav-tab-pictures-text"
+            >
+              사진보관함
+            </span>
           </div>
         </div>
       </nav>
